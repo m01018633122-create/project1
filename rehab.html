@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BONEAI | مركز التأهيل والعلاج الطبيعي</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* الوضع الداكن (الافتراضي) */
+        body {
+            --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --bg-secondary: rgba(30, 41, 59, 0.5);
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --bg-navbar: rgba(15, 23, 42, 0.95);
+            --bg-footer: rgba(15, 23, 42, 0.9);
+            --text-primary: #fff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --border-light: #475569;
+            --accent: #38bdf8;
+            --accent-bg: rgba(56, 189, 248, 0.1);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --card-gradient: linear-gradient(135deg, #1e293b, #0f172a);
+            --placeholder-color: #94a3b8;
+            --hover-bg: rgba(56, 189, 248, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* الوضع الفاتح - نسخة معدلة أغمق وأكثر وضوحاً */
+        body.light-mode {
+            --bg-primary: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-navbar: #ffffff;
+            --bg-footer: #e2e8f0;
+            --text-primary: #0a0f1c;
+            --text-secondary: #1e293b;
+            --text-muted: #334155;
+            --border-color: #94a3b8;
+            --border-light: #64748b;
+            --accent: #1d4ed8;
+            --accent-bg: #dbeafe;
+            --input-bg: #ffffff;
+            --card-gradient: linear-gradient(135deg, #ffffff, #f8fafc);
+            --placeholder-color: #475569;
+            --hover-bg: rgba(29, 78, 216, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        body.en {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--bg-navbar);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+            background: var(--accent-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+           background: var(--accent);
+            color: white;
+        }
+
+        
+
+        .nav-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .theme-btn, .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-btn:hover, .lang-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* الحاوية الرئيسية */
+        .rehab-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* العنوان الرئيسي */
+        .rehab-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rehab-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rehab-header p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* قسم التقييم */
+        .assessment-section {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+            color: var(--accent);
+            background: var(--accent-bg);
+            padding: 1rem;
+            border-radius: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        /* أسئلة التقييم */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .question-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .question-card label {
+            display: block;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .question-card select,
+        .question-card input,
+        .question-card textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--input-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .question-card select option {
+             background: #1e293b;
+            color: white;
+        }
+
+        .question-card select:focus,
+        .question-card input:focus,
+        .question-card textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+        }
+
+        .question-card textarea::placeholder {
+            color: var(--placeholder-color);
+        }
+
+        .pain-level {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .pain-level input {
+            flex: 1;
+        }
+
+        .pain-value {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .analyze-btn {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem auto 0;
+            width: fit-content;
+        }
+
+        .analyze-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(29, 78, 216, 0.3);
+        }
+
+        /* نتائج التقييم */
+        .results-section {
+            margin: 3rem 0;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .diagnosis-card {
+            background: var(--card-gradient);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 1px solid var(--accent);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .diagnosis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .diagnosis-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .severity-badge {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .severity-high {
+            background: rgba(255, 77, 77, 0.2);
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+        }
+
+        .severity-medium {
+            background: rgba(255, 165, 2, 0.2);
+            border: 1px solid #ffa502;
+            color: #ffa502;
+        }
+
+        .severity-low {
+            background: rgba(46, 213, 115, 0.2);
+            border: 1px solid #2ed573;
+            color: #2ed573;
+        }
+
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .rec-item {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px var(--shadow-color);
+        }
+
+        .rec-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .rec-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .rec-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* قسم التمارين */
+        .exercises-section {
+            margin: 3rem 0;
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .exercise-card {
+            background: var(--bg-card);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+    .video-container {
+    position: relative;
+    width: 100%;
+    /* النسبة دي (9:14) مثالية للفيديوهات الرأسية عشان متبقاش طويلة أوي ولا قصيرة */
+    height: 500px;
+    background: #0f172a; /* نفس لون الـ Card عندك */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+
+     .video-placeholder {
+    /* تأكد إن الـ placeholder واخد كامل المساحة */
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+        .video-placeholder:hover {
+            background: var(--hover-bg);
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .video-placeholder span {
+            color: var(--text-secondary);
+        }
+
+        .exercise-info {
+            padding: 1.5rem;
+        }
+
+        .exercise-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .exercise-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .exercise-meta i {
+            color: var(--accent);
+            margin-left: 0.3rem;
+        }
+
+        .exercise-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent-bg);
+            color: var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            border: 1px solid var(--accent);
+            font-weight: 600;
+        }
+
+        .start-exercise {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .start-exercise:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* نصائح سريعة */
+        .tips-section {
+            background: var(--card-gradient);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .tip-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .tip-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* تذييل */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-footer);
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* تحميل */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--accent);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .rehab-header h1 {
+                font-size: 2rem;
+            }
+            
+            .rehab-header p {
+                font-size: 1rem;
+            }
+            
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .diagnosis-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <!-- إضافة خطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>AI</span>Recovery
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="active" id="nav-home">الرئيسية</a>
+            <a href="/bone" id="nav-bone">العظام</a>
+            <a href="/rehab" class="active" id="nav-rehab">التأهيل</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+                <i class="fa-solid fa-moon"></i> <span id="themeText">داكن</span>
+            </button>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">
+                <i class="fa-solid fa-language"></i> English
+            </button>
+        </div>
+    </nav>
+
+    <div class="rehab-container">
+        <!-- الهيدر -->
+        <div class="rehab-header">
+            <h1 id="main-title">مركز التأهيل والعلاج الطبيعي</h1>
+            <p id="main-subtitle">خطط علاج مخصصة وتمارين تفاعلية لإعادة تأهيل الإصابات</p>
+        </div>
+
+        <!-- قسم التقييم -->
+        <div class="assessment-section">
+            <div class="section-title">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <h2 id="assessment-title">تقييم الإصابة</h2>
+            </div>
+
+            <div class="questions-grid">
+                <div class="question-card">
+                    <label><i class="fa-solid fa-bone"></i> <span id="injury-type-label">نوع الإصابة</span></label>
+                    <select id="injuryType">
+                        <option value="" id="select-injury">اختر نوع الإصابة...</option>
+                        <option value="ankle_sprain" id="injury-ankle">التواء الكاحل</option>
+                        <option value="knee_pain" id="injury-knee">آلام الركبة</option>
+                        <option value="shoulder_injury" id="injury-shoulder">إصابة الكتف</option>
+                        <option value="back_pain" id="injury-back">آلام الظهر</option>
+                        <option value="wrist_fracture" id="injury-wrist">كسر الرسغ</option>
+                        <option value="muscle_strain" id="injury-muscle">شد عضلي</option>
+                        <option value="ligament_tear" id="injury-ligament">تمزق أربطة</option>
+                        <option value="tendonitis" id="injury-tendon">التهاب أوتار</option>
+                    </select>
+                </div>
+
+                <div class="question-card">
+                    <label><i class="fa-regular fa-clock"></i> <span id="duration-label">مدة الإصابة</span></label>
+                    <select id="injuryDuration">
+                        <option value="" id="select-duration">اختر المدة...</option>
+                        <option value="acute" id="duration-acute">أقل من أسبوع (حاد)</option>
+                        <option value="subacute" id="duration-subacute">من أسبوع إلى شهر (تحت حاد)</option>
+                        <option value="chronic" id="duration-chronic">أكثر من شهر (مزمن)</option>
+                    </select>
+                </div>
+
+                <div class="question-card">
+                    <label><i class="fa-solid fa-gauge-high"></i> <span id="pain-label">مستوى الألم</span></label>
+                    <div class="pain-level">
+                        <input type="range" id="painLevel" min="0" max="10" value="5" step="1">
+                        <span class="pain-value" id="painValue">5/10</span>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <label><i class="fa-solid fa-person-walking"></i> <span id="mobility-label">مستوى الحركة</span></label>
+                    <select id="mobilityLevel">
+                        <option value="" id="select-mobility">اختر المستوى...</option>
+                        <option value="full" id="mobility-full">كامل - لا توجد صعوبة</option>
+                        <option value="partial" id="mobility-partial">جزئي - بعض الصعوبة</option>
+                        <option value="limited" id="mobility-limited">محدود - صعوبة شديدة</option>
+                        <option value="unable" id="mobility-unable">غير قادر على الحركة</option>
+                    </select>
+                </div>
+
+                <div class="question-card">
+                    <label><i class="fa-solid fa-notes-medical"></i> <span id="symptoms-label">أعراض إضافية</span></label>
+                    <textarea id="symptoms" rows="3" placeholder="اذكر أي أعراض أخرى..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <label><i class="fa-solid fa-calendar"></i> <span id="surgery-label">عمليات سابقة</span></label>
+                    <select id="previousSurgery">
+                        <option value="no" id="surgery-no">لا</option>
+                        <option value="yes" id="surgery-yes">نعم</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="analyze-btn" onclick="analyzeInjury()">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span id="analyze-btn-text">تحليل الإصابة وتقديم الخطة</span>
+            </button>
+
+            <div class="loading-spinner" id="loadingSpinner">
+                <i class="fa-solid fa-circle-notch"></i>
+                <p style="margin-top:1rem; color:var(--accent);" id="loading-text">جاري تحليل حالتك...</p>
+            </div>
+        </div>
+
+        <!-- نتائج التقييم -->
+        <div class="results-section" id="resultsSection">
+            <div class="diagnosis-card">
+                <div class="diagnosis-header">
+                    <h3 class="diagnosis-title" id="diagnosisTitle">تشخيص الحالة</h3>
+                    <div class="severity-badge" id="severityBadge">متوسطة</div>
+                </div>
+                <p id="diagnosisDesc" style="color:var(--text-secondary); line-height:1.8;">وصف تفصيلي للحالة...</p>
+                
+                <div class="recommendations" id="recommendations">
+                    <!-- التوصيات ستضاف هنا ديناميكياً -->
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التمارين المقترحة -->
+        <div class="exercises-section" id="exercisesSection" style="display:none;">
+            <div class="section-title">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h2 id="exercises-title">تمارين علاجية مقترحة</h2>
+            </div>
+
+            <div class="exercises-grid" id="exercisesGrid">
+                <!-- التمارين ستضاف هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- نصائح سريعة -->
+        <div class="tips-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h2 id="tips-title">نصائح مهمة للتعافي</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fa-solid fa-bed"></i>
+                    <h4 id="tip-rest">الراحة الكافية</h4>
+                    <p id="tip-rest-desc">احصل على قسط كافٍ من الراحة بين التمارين</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h4 id="tip-ice">الكمادات الباردة</h4>
+                    <p id="tip-ice-desc">ضع كمادات باردة لتخفيف الالتهاب</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h4 id="tip-food">التغذية السليمة</h4>
+                    <p id="tip-food-desc">تناول الأطعمة الغنية بالكالسيوم والبروتين</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h4 id="tip-regular">الانتظام</h4>
+                    <p id="tip-regular-desc">المواظبة على التمارين تضمن نتائج أفضل</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل -->
+    <footer class="footer">
+        <p id="footer-text">© 2024 BONEAI - مركز التأهيل والعلاج الطبيعي</p>
+        <p style="margin-top:0.5rem;" id="footer-subtext">جميع التمارين مقدمة بإشراف أخصائيين علاج طبيعي</p>
+    </footer>
+
+<script>
+        // الترجمة
+        const translations = {
+            ar: {
+                lang: 'English',
+                themeDark: 'داكن',
+                themeLight: 'فاتح',
+                navHome: 'الرئيسية',
+                navBone: 'العظام',
+                navRehab: 'التأهيل',
+                mainTitle: 'مركز التأهيل والعلاج الطبيعي',
+                mainSubtitle: 'خطط علاج مخصصة وتمارين تفاعلية لإعادة تأهيل الإصابات',
+                assessmentTitle: 'تقييم الإصابة',
+                injuryTypeLabel: 'نوع الإصابة',
+                selectInjury: 'اختر نوع الإصابة...',
+                injuryAnkle: 'التواء الكاحل',
+                injuryKnee: 'آلام الركبة',
+                injuryShoulder: 'إصابة الكتف',
+                injuryBack: 'آلام الظهر',
+                injuryWrist: 'كسر الرسغ',
+                injuryMuscle: 'شد عضلي',
+                injuryLigament: 'تمزق أربطة',
+                injuryTendon: 'التهاب أوتار',
+                durationLabel: 'مدة الإصابة',
+                selectDuration: 'اختر المدة...',
+                durationAcute: 'أقل من أسبوع (حاد)',
+                durationSubacute: 'من أسبوع إلى شهر (تحت حاد)',
+                durationChronic: 'أكثر من شهر (مزمن)',
+                painLabel: 'مستوى الألم',
+                mobilityLabel: 'مستوى الحركة',
+                selectMobility: 'اختر المستوى...',
+                mobilityFull: 'كامل - لا توجد صعوبة',
+                mobilityPartial: 'جزئي - بعض الصعوبة',
+                mobilityLimited: 'محدود - صعوبة شديدة',
+                mobilityUnable: 'غير قادر على الحركة',
+                symptomsLabel: 'أعراض إضافية',
+                symptomsPlaceholder: 'اذكر أي أعراض أخرى...',
+                surgeryLabel: 'عمليات سابقة',
+                surgeryNo: 'لا',
+                surgeryYes: 'نعم',
+                analyzeBtn: 'تحليل الإصابة وتقديم الخطة',
+                loading: 'جاري تحليل حالتك...',
+                exercisesTitle: 'تمارين علاجية مقترحة',
+                tipsTitle: 'نصائح مهمة للتعافي',
+                tipRest: 'الراحة الكافية',
+                tipRestDesc: 'احصل على قسط كافٍ من الراحة بين التمارين',
+                tipIce: 'الكمادات الباردة',
+                tipIceDesc: 'ضع كمادات باردة لتخفيف الالتهاب',
+                tipFood: 'التغذية السليمة',
+                tipFoodDesc: 'تناول الأطعمة الغنية بالكالسيوم والبروتين',
+                tipRegular: 'الانتظام',
+                tipRegularDesc: 'المواظبة على التمارين تضمن نتائج أفضل',
+                footer: '© 2024 BONEAI - مركز التأهيل والعلاج الطبيعي',
+                footerSub: 'جميع التمارين مقدمة بإشراف أخصائيين علاج طبيعي',
+                noExercises: 'لا توجد تمارين مناسبة حالياً',
+                noExercisesDesc: 'مع شدة الألم الحالية، ينصح بالراحة التامة واستشارة الطبيب أولاً',
+                startExercise: 'بدء التمرين',
+                startExerciseConfirm: 'تمرين: ',
+                startExerciseConfirmMsg: '\n\nهل تريد بدء التمرين الآن؟\nسيتم توجيهك لصفحة التمرين التفاعلية.',
+                preparing: 'جاري تجهيز بيئة التمرين التفاعلية...',
+                severity: {
+                    severe: 'شديد',
+                    moderate: 'متوسط',
+                    mild: 'بسيط',
+                    acute: 'حاد (حديث)',
+                    subacute: 'تحت حاد',
+                    chronic: 'مزمن'
+                },
+                recommendations: {
+                    urgent: 'استشارة عاجلة',
+                    urgentDesc: 'ننصح بزيارة طبيب مختص خلال 24 ساعة',
+                    completeRest: 'راحة تامة',
+                    completeRestDesc: 'تجنب أي حركة مؤلمة حتى الكشف الطبي',
+                    icePacks: 'كمادات ثلج',
+                    icePacksDesc: 'ضع كمادات ثلج مع لف المنطقة',
+                    coldCompress: 'كمادات باردة',
+                    coldCompressDesc: 'ضع كمادات 3 مرات يومياً',
+                    avoidStress: 'تجنب الإجهاد',
+                    avoidStressDesc: 'تجنب الأنشطة التي تزيد الألم',
+                    limitedMove: 'حركة محدودة',
+                    limitedMoveDesc: 'حرك المنطقة برفق حسب التحمل',
+                    gradualMove: 'حركة تدريجية',
+                    gradualMoveDesc: 'ابدأ بتحريك المنطقة برفق',
+                    lightExercises: 'تمارين خفيفة',
+                    lightExercisesDesc: 'مارس التمارين المذكورة أدناه',
+                    consistency: 'الانتظام',
+                    consistencyDesc: 'المواظبة على التمارين ضرورية للشفاء',
+                    medicalHelp: 'مساعدة طبية',
+                    medicalHelpDesc: 'قد تحتاج عكازات أو دعامة للحركة',
+                    coldImportant: 'الكمادات الباردة مهمة',
+                    coldImportantDesc: 'الورم يحتاج كمادات ثلج منتظمة',
+                    compressBand: 'رباط ضاغط',
+                    compressBandDesc: 'استخدم رباطاً ضاغطاً بعد استشارة الطبيب',
+                    followUp: 'متابعة مع طبيبك',
+                    followUpDesc: 'بسبب العملية السابقة، استشر طبيبك قبل أي تمارين'
+                }
+            },
+            en: {
+                lang: 'العربية',
+                themeDark: 'Dark',
+                themeLight: 'Light',
+                navHome: 'Home',
+                navBone: 'Bones',
+                navRehab: 'Rehab',
+                mainTitle: 'Rehabilitation & Physical Therapy Center',
+                mainSubtitle: 'Personalized treatment plans and interactive exercises for injury rehabilitation',
+                assessmentTitle: 'Injury Assessment',
+                injuryTypeLabel: 'Injury Type',
+                selectInjury: 'Select injury type...',
+                injuryAnkle: 'Ankle Sprain',
+                injuryKnee: 'Knee Pain',
+                injuryShoulder: 'Shoulder Injury',
+                injuryBack: 'Back Pain',
+                injuryWrist: 'Wrist Fracture',
+                injuryMuscle: 'Muscle Strain',
+                injuryLigament: 'Ligament Tear',
+                injuryTendon: 'Tendonitis',
+                durationLabel: 'Injury Duration',
+                selectDuration: 'Select duration...',
+                durationAcute: 'Less than a week (Acute)',
+                durationSubacute: '1 week to 1 month (Subacute)',
+                durationChronic: 'More than 1 month (Chronic)',
+                painLabel: 'Pain Level',
+                mobilityLabel: 'Mobility Level',
+                selectMobility: 'Select level...',
+                mobilityFull: 'Full - No difficulty',
+                mobilityPartial: 'Partial - Some difficulty',
+                mobilityLimited: 'Limited - Severe difficulty',
+                mobilityUnable: 'Unable to move',
+                symptomsLabel: 'Additional Symptoms',
+                symptomsPlaceholder: 'Mention any other symptoms...',
+                surgeryLabel: 'Previous Surgery',
+                surgeryNo: 'No',
+                surgeryYes: 'Yes',
+                analyzeBtn: 'Analyze Injury & Provide Plan',
+                loading: 'Analyzing your condition...',
+                exercisesTitle: 'Recommended Therapeutic Exercises',
+                tipsTitle: 'Important Recovery Tips',
+                tipRest: 'Adequate Rest',
+                tipRestDesc: 'Get enough rest between exercises',
+                tipIce: 'Cold Compresses',
+                tipIceDesc: 'Apply cold compresses to reduce inflammation',
+                tipFood: 'Proper Nutrition',
+                tipFoodDesc: 'Eat foods rich in calcium and protein',
+                tipRegular: 'Consistency',
+                tipRegularDesc: 'Regular exercise ensures better results',
+                footer: '© 2024 BONEAI - Rehabilitation & Physical Therapy Center',
+                footerSub: 'All exercises provided under supervision of physical therapy specialists',
+                noExercises: 'No suitable exercises at the moment',
+                noExercisesDesc: 'With the current pain level, complete rest and medical consultation are recommended first',
+                startExercise: 'Start Exercise',
+                startExerciseConfirm: 'Exercise: ',
+                startExerciseConfirmMsg: '\n\nDo you want to start the exercise now?\nYou will be directed to the interactive exercise page.',
+                preparing: 'Preparing interactive exercise environment...',
+                severity: {
+                    severe: 'Severe',
+                    moderate: 'Moderate',
+                    mild: 'Mild',
+                    acute: 'Acute',
+                    subacute: 'Subacute',
+                    chronic: 'Chronic'
+                },
+                recommendations: {
+                    urgent: 'Urgent Consultation',
+                    urgentDesc: 'We recommend seeing a specialist within 24 hours',
+                    completeRest: 'Complete Rest',
+                    completeRestDesc: 'Avoid any painful movements until medical examination',
+                    icePacks: 'Ice Packs',
+                    icePacksDesc: 'Apply ice packs and wrap the area',
+                    coldCompress: 'Cold Compresses',
+                    coldCompressDesc: 'Apply compresses 3 times daily',
+                    avoidStress: 'Avoid Stress',
+                    avoidStressDesc: 'Avoid activities that increase pain',
+                    limitedMove: 'Limited Movement',
+                    limitedMoveDesc: 'Move the area gently as tolerated',
+                    gradualMove: 'Gradual Movement',
+                    gradualMoveDesc: 'Start moving the area gently',
+                    lightExercises: 'Light Exercises',
+                    lightExercisesDesc: 'Do the exercises mentioned below',
+                    consistency: 'Consistency',
+                    consistencyDesc: 'Regular exercise is essential for recovery',
+                    medicalHelp: 'Medical Help',
+                    medicalHelpDesc: 'You may need crutches or a brace for movement',
+                    coldImportant: 'Cold Compresses Important',
+                    coldImportantDesc: 'Swelling requires regular ice packs',
+                    compressBand: 'Compression Bandage',
+                    compressBandDesc: 'Use a compression bandage after consulting a doctor',
+                    followUp: 'Follow up with your doctor',
+                    followUpDesc: 'Due to previous surgery, consult your doctor before any exercises'
+                }
+            }
+        };
+
+        let currentLang = 'ar';
+        let currentTheme = 'dark'; // 'dark' or 'light'
+        let lastDiagnosis = null; // تخزين آخر تشخيص
+        let lastExercises = null; // تخزين آخر تمارين
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            if (currentTheme === 'dark') {
+                document.body.classList.remove('light-mode');
+            } else {
+                document.body.classList.add('light-mode');
+            }
+            
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const t = translations[currentLang];
+            const themeBtn = document.getElementById('themeBtn');
+            const themeText = document.getElementById('themeText');
+            const icon = themeBtn.querySelector('i');
+            
+            if (currentTheme === 'dark') {
+                icon.className = 'fa-solid fa-moon';
+                themeText.textContent = t.themeDark;
+            } else {
+                icon.className = 'fa-solid fa-sun';
+                themeText.textContent = t.themeLight;
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            
+            // تغيير اتجاه الصفحة
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.body.className = currentLang === 'en' ? 'en' : '';
+            if (currentTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            
+            // تحديث النصوص الثابتة
+            updateUIText();
+            updateThemeButton();
+            
+            // إعادة ترجمة النتائج إذا كانت ظاهرة
+            const resultsSection = document.getElementById('resultsSection');
+            if (resultsSection.style.display === 'block' && lastDiagnosis) {
+                translateCurrentResults();
+            }
+        }
+
+        // دالة جديدة لترجمة النتائج الحالية
+        function translateCurrentResults() {
+            const t = translations[currentLang];
+            
+            // ترجمة عنوان التشخيص
+            const diagnosisTitle = document.getElementById('diagnosisTitle');
+            if (lastDiagnosis && lastDiagnosis.originalTitle) {
+                // إذا كان لدينا العنوان الأصلي، نستخدمه
+                const titleParts = lastDiagnosis.originalTitle.split(' - ');
+                if (titleParts.length > 1) {
+                    const injuryName = titleParts[0];
+                    const severity = titleParts[1].replace(/[\(\)]/g, '').split(' ')[0];
+                    
+                    // ترجمة اسم الإصابة
+                    let translatedInjury = injuryName;
+                    if (currentLang === 'en') {
+                        const injuryMap = {
+                            'التواء الكاحل': 'Ankle Sprain',
+                            'آلام الركبة': 'Knee Pain',
+                            'إصابة الكتف': 'Shoulder Injury',
+                            'آلام الظهر': 'Back Pain',
+                            'كسر الرسغ': 'Wrist Fracture',
+                            'شد عضلي': 'Muscle Strain',
+                            'تمزق أربطة': 'Ligament Tear',
+                            'التهاب أوتار': 'Tendonitis'
+                        };
+                        translatedInjury = injuryMap[injuryName] || injuryName;
+                    }
+                    
+                    // ترجمة شدة الحالة
+                    let translatedSeverity = severity;
+                    if (currentLang === 'en') {
+                        const severityMap = {
+                            'شديد': 'Severe',
+                            'متوسط': 'Moderate',
+                            'بسيط': 'Mild'
+                        };
+                        translatedSeverity = severityMap[severity] || severity;
+                    }
+                    
+                    diagnosisTitle.textContent = `${translatedInjury} - ${translatedSeverity}`;
+                }
+            }
+            
+            // ترجمة الوصف
+            const diagnosisDesc = document.getElementById('diagnosisDesc');
+            if (lastDiagnosis && lastDiagnosis.originalDesc) {
+                if (currentLang === 'en') {
+                    // ترجمة الوصف للإنجليزية (يمكن تحسينها)
+                    diagnosisDesc.textContent = lastDiagnosis.originalDesc
+                        .replace('تمدد بسيط في الأربطة دون تمزق', 'Mild stretching of ligaments without tearing')
+                        .replace('التعافي سريع خلال', 'Quick recovery within')
+                        .replace('أيام', 'days')
+                        .replace('مع العناية المناسبة', 'with proper care');
+                } else {
+                    diagnosisDesc.textContent = lastDiagnosis.originalDesc;
+                }
+            }
+            
+            // ترجمة التوصيات
+            const recommendations = document.querySelectorAll('.rec-item');
+            recommendations.forEach((rec, index) => {
+                const title = rec.querySelector('h4');
+                const desc = rec.querySelector('p');
+                
+                if (currentLang === 'en') {
+                    // ترجمة للإنجليزية
+                    const titleMap = {
+                        'الكمادات الباردة': 'Cold Compresses',
+                        'الرفع': 'Elevation',
+                        'الرباط الضاغط': 'Compression Bandage',
+                        'طوارئ': 'Emergency',
+                        'راحة تامة': 'Complete Rest',
+                        'كمادات ثلج': 'Ice Packs',
+                        'العكازات': 'Crutches',
+                        'مضادات التهاب': 'Anti-inflammatory',
+                        'أشعة': 'X-Ray',
+                        'تحمل الوزن': 'Weight Bearing',
+                        'المشي': 'Walking'
+                    };
+                    
+                    const descMap = {
+                        'ضع ثلجاً 4 مرات يومياً لمدة 15 دقيقة': 'Apply ice 4 times daily for 15 minutes',
+                        'ارفع الكاحل فوق مستوى القلب أثناء الجلوس': 'Elevate ankle above heart level while sitting',
+                        'استخدم رباطاً مرناً لدعم الكاحل': 'Use elastic bandage to support the ankle',
+                        'ضع ثلجاً كل ساعتين لمدة 20 دقيقة': 'Apply ice every 2 hours for 20 minutes',
+                        'استخدم عكازات لتخفيف الوزن عن الكاحل': 'Use crutches to reduce weight on ankle',
+                        'مضادات الالتهاب مثل البروفين بعد الاستشارة': 'Anti-inflammatory medication after consultation'
+                    };
+                    
+                    if (titleMap[title.textContent]) {
+                        title.textContent = titleMap[title.textContent];
+                    }
+                    if (descMap[desc.textContent]) {
+                        desc.textContent = descMap[desc.textContent];
+                    }
+                } else {
+                    // العودة للعربية
+                    if (lastDiagnosis && lastDiagnosis.recommendations && lastDiagnosis.recommendations[index]) {
+                        title.textContent = lastDiagnosis.recommendations[index].title;
+                        desc.textContent = lastDiagnosis.recommendations[index].desc;
+                    }
+                }
+            });
+            
+            // ترجمة التمارين
+            const exerciseCards = document.querySelectorAll('.exercise-card');
+            exerciseCards.forEach((card, index) => {
+                const title = card.querySelector('h3');
+                const desc = card.querySelector('.exercise-desc');
+                const tips = card.querySelector('p[style*="color:var(--accent)"]');
+                const tags = card.querySelectorAll('.tag');
+                const startBtn = card.querySelector('.start-exercise');
+                
+                if (currentLang === 'en' && lastExercises && lastExercises[index]) {
+                    // ترجمة للإنجليزية
+                    if (title) title.textContent = lastExercises[index].nameEn || lastExercises[index].name;
+                    if (desc) desc.textContent = lastExercises[index].descriptionEn || lastExercises[index].description;
+                    if (tips) tips.innerHTML = `<i class="fa-solid fa-lightbulb"></i> ${lastExercises[index].tipsEn || lastExercises[index].tips}`;
+                    if (startBtn) startBtn.innerHTML = `<i class="fa-solid fa-play"></i> Start Exercise`;
+                    
+                    // ترجمة tags
+                    const tagMap = {
+                        'مرونة': 'Flexibility',
+                        'تدريجي': 'Progressive',
+                        'تحكم': 'Control',
+                        'تمدد': 'Stretch',
+                        'علاجي': 'Therapeutic',
+                        'توازن': 'Balance',
+                        'تقوية': 'Strengthening',
+                        'مقاومة': 'Resistance',
+                        'أمان': 'Safety',
+                        'تسخين': 'Warm-up',
+                        'استرخاء': 'Relaxation',
+                        'أساسي': 'Core',
+                        'لطيف': 'Gentle',
+                        'متقدم': 'Advanced',
+                        'مائي': 'Aquatic'
+                    };
+                    
+                    tags.forEach(tag => {
+                        if (tagMap[tag.textContent]) {
+                            tag.textContent = tagMap[tag.textContent];
+                        }
+                    });
+                } else if (currentLang === 'ar' && lastExercises && lastExercises[index]) {
+                    // العودة للعربية
+                    if (title) title.textContent = lastExercises[index].name;
+                    if (desc) desc.textContent = lastExercises[index].description;
+                    if (tips) tips.innerHTML = `<i class="fa-solid fa-lightbulb"></i> ${lastExercises[index].tips}`;
+                    if (startBtn) startBtn.innerHTML = `<i class="fa-solid fa-play"></i> بدء التمرين`;
+                    
+                    // إعادة tags العربية
+                    const tagMap = {
+                        'Flexibility': 'مرونة',
+                        'Progressive': 'تدريجي',
+                        'Control': 'تحكم',
+                        'Stretch': 'تمدد',
+                        'Therapeutic': 'علاجي',
+                        'Balance': 'توازن',
+                        'Strengthening': 'تقوية',
+                        'Resistance': 'مقاومة',
+                        'Safety': 'أمان',
+                        'Warm-up': 'تسخين',
+                        'Relaxation': 'استرخاء',
+                        'Core': 'أساسي',
+                        'Gentle': 'لطيف',
+                        'Advanced': 'متقدم',
+                        'Aquatic': 'مائي'
+                    };
+                    
+                    tags.forEach(tag => {
+                        if (tagMap[tag.textContent]) {
+                            tag.textContent = tagMap[tag.textContent];
+                        }
+                    });
+                }
+            });
+        }
+
+        function updateUIText() {
+            const t = translations[currentLang];
+            
+            // تحديث النصوص الثابتة
+            document.getElementById('langBtn').innerHTML = `<i class="fa-solid fa-language"></i> ${t.lang}`;
+            document.getElementById('nav-home').textContent = t.navHome;
+            document.getElementById('nav-bone').textContent = t.navBone;
+            document.getElementById('nav-rehab').textContent = t.navRehab;
+            document.getElementById('main-title').textContent = t.mainTitle;
+            document.getElementById('main-subtitle').textContent = t.mainSubtitle;
+            document.getElementById('assessment-title').textContent = t.assessmentTitle;
+            document.getElementById('injury-type-label').textContent = t.injuryTypeLabel;
+            document.getElementById('select-injury').textContent = t.selectInjury;
+            document.getElementById('injury-ankle').textContent = t.injuryAnkle;
+            document.getElementById('injury-knee').textContent = t.injuryKnee;
+            document.getElementById('injury-shoulder').textContent = t.injuryShoulder;
+            document.getElementById('injury-back').textContent = t.injuryBack;
+            document.getElementById('injury-wrist').textContent = t.injuryWrist;
+            document.getElementById('injury-muscle').textContent = t.injuryMuscle;
+            document.getElementById('injury-ligament').textContent = t.injuryLigament;
+            document.getElementById('injury-tendon').textContent = t.injuryTendon;
+            document.getElementById('duration-label').textContent = t.durationLabel;
+            document.getElementById('select-duration').textContent = t.selectDuration;
+            document.getElementById('duration-acute').textContent = t.durationAcute;
+            document.getElementById('duration-subacute').textContent = t.durationSubacute;
+            document.getElementById('duration-chronic').textContent = t.durationChronic;
+            document.getElementById('pain-label').textContent = t.painLabel;
+            document.getElementById('mobility-label').textContent = t.mobilityLabel;
+            document.getElementById('select-mobility').textContent = t.selectMobility;
+            document.getElementById('mobility-full').textContent = t.mobilityFull;
+            document.getElementById('mobility-partial').textContent = t.mobilityPartial;
+            document.getElementById('mobility-limited').textContent = t.mobilityLimited;
+            document.getElementById('mobility-unable').textContent = t.mobilityUnable;
+            document.getElementById('symptoms-label').textContent = t.symptomsLabel;
+            document.getElementById('symptoms').placeholder = t.symptomsPlaceholder;
+            document.getElementById('surgery-label').textContent = t.surgeryLabel;
+            document.getElementById('surgery-no').textContent = t.surgeryNo;
+            document.getElementById('surgery-yes').textContent = t.surgeryYes;
+            document.getElementById('analyze-btn-text').textContent = t.analyzeBtn;
+            document.getElementById('loading-text').textContent = t.loading;
+            document.getElementById('exercises-title').textContent = t.exercisesTitle;
+            document.getElementById('tips-title').textContent = t.tipsTitle;
+            document.getElementById('tip-rest').textContent = t.tipRest;
+            document.getElementById('tip-rest-desc').textContent = t.tipRestDesc;
+            document.getElementById('tip-ice').textContent = t.tipIce;
+            document.getElementById('tip-ice-desc').textContent = t.tipIceDesc;
+            document.getElementById('tip-food').textContent = t.tipFood;
+            document.getElementById('tip-food-desc').textContent = t.tipFoodDesc;
+            document.getElementById('tip-regular').textContent = t.tipRegular;
+            document.getElementById('tip-regular-desc').textContent = t.tipRegularDesc;
+            document.getElementById('footer-text').textContent = t.footer;
+            document.getElementById('footer-subtext').textContent = t.footerSub;
+        }
+
+        // تحديث قيمة الألم
+        const painSlider = document.getElementById('painLevel');
+        const painValue = document.getElementById('painValue');
+        
+        painSlider.addEventListener('input', function() {
+            painValue.textContent = this.value + '/10';
+        });
+
+        // قاعدة بيانات موسعة للتمارين والنصائح لكل أنواع الإصابات (نفس الكود السابق)
+        const rehabDB = {
+            // 1. التواء الكاحل
+            ankle_sprain: {
+                acute: { // أقل من أسبوع
+                    low: { // ألم خفيف (1-3)
+                        diagnosis: {
+                            title: 'التواء كاحل بسيط (درجة أولى)',
+                            desc: 'تمدد بسيط في الأربطة دون تمزق. التعافي سريع خلال 3-5 أيام مع العناية المناسبة.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'الكمادات الباردة', desc: 'ضع ثلجاً 4 مرات يومياً لمدة 15 دقيقة' },
+                                { icon: 'fa-solid fa-arrow-up-wide-short', title: 'الرفع', desc: 'ارفع الكاحل فوق مستوى القلب أثناء الجلوس' },
+                                { icon: 'fa-solid fa-bandage', title: 'الرباط الضاغط', desc: 'استخدم رباطاً مرناً لدعم الكاحل' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'دوائر الكاحل',
+                                nameEn: 'Ankle Circles',
+                                video: 'ankle_spring.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'حرك الكاحل في دوائر بطيئة مع استرخاء العضلات.',
+                                descriptionEn: 'Move the ankle in slow circles while relaxing the muscles.',
+                                tips: '10 دوائر في كل اتجاه، 3 مرات يومياً',
+                                tipsEn: '10 circles in each direction, 3 times daily',
+                                tags: ['مرونة', 'تدريجي']
+                            },
+                            {
+                                name: 'كتابة الأبجدية',
+                                nameEn: 'Alphabet Writing',
+                                video: 'ankle_sprain2.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'ارفع قدمك قليلاً واكتب حروف الأبجدية في الهواء بإصبع قدمك.',
+                                descriptionEn: 'Lift your foot slightly and write the alphabet in the air with your toe.',
+                                tips: 'حركات بطيئة ومنضبطة',
+                                tipsEn: 'Slow and controlled movements',
+                                tags: ['مرونة', 'تحكم']
+                            }
+                        ]
+                    },
+                    medium: { // ألم متوسط (4-7)
+                        diagnosis: {
+                            title: 'التواء كاحل متوسط (درجة ثانية)',
+                            desc: 'تمزق جزئي في الأربطة مع تورم واضح. يحتاج راحة لمدة 1-2 أسبوع وتمارين تدريجية.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'الكمادات الباردة', desc: 'ضع ثلجاً كل ساعتين لمدة 20 دقيقة' },
+                                { icon: 'fa-solid fa-crutch', title: 'العكازات', desc: 'استخدم عكازات لتخفيف الوزن عن الكاحل' },
+                                { icon: 'fa-solid fa-pill', title: 'مضادات التهاب', desc: 'مضادات الالتهاب مثل البروفين بعد الاستشارة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد ربلة الساق',
+                                nameEn: 'Calf Stretch',
+                                video: 'ankle_sprain3.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'باستخدام منشفة ملفوفة، اسحب أصابع القدم باتجاهك برفق.',
+                                descriptionEn: 'Using a rolled towel, gently pull your toes toward you.',
+                                tips: 'اثبت 20 ثانية، كرر 3 مرات',
+                                tipsEn: 'Hold for 20 seconds, repeat 3 times',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: { // ألم شديد (8-10)
+                        diagnosis: {
+                            title: 'التواء كاحل شديد (درجة ثالثة)',
+                            desc: 'تمزق كامل في الأربطة مع تورم كبير وكدمات. يحتاج تدخل طبي عاجل.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'تحتاج كشف طبي عاجل خلال 24 ساعة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة تامة', desc: 'عدم تحميل أي وزن على الكاحل' },
+                                { icon: 'fa-solid fa-x-ray', title: 'أشعة', desc: 'قد تحتاج أشعة لتقييم التمزق' }
+                            ]
+                        },
+                        exercises: []
+                    }
+                },
+                subacute: { // من أسبوع إلى شهر
+                    low: {
+                        diagnosis: {
+                            title: 'التواء كاحل في مرحلة التعافي',
+                            desc: 'بدأت الأربطة في الالتئام، لكن لا زال هناك ضعف. التركيز على تحسين التوازن.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-weight-scale', title: 'تحمل الوزن', desc: 'ابدأ بتحمل وزن تدريجي على الكاحل' },
+                                { icon: 'fa-solid fa-person-walking', title: 'المشي', desc: 'المشي على سطح مستو ببطء' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمارين التوازن',
+                                nameEn: 'Balance Exercises',
+                                video: 'ankle_sprain3.mp4',
+                                duration: '10 دقائق',
+                                durationEn: '10 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'الوقوف على قدم واحدة مع الإمساك بحائط للدعم.',
+                                descriptionEn: 'Stand on one foot while holding a wall for support.',
+                                tips: 'ابدأ بـ 10 ثوانٍ وزد المدة تدريجياً',
+                                tipsEn: 'Start with 10 seconds and gradually increase',
+                                tags: ['توازن', 'تقوية']
+                            }
+                        ]
+                    },
+                     medium: {
+                        diagnosis: {
+                            title: 'التواء كاحل في مرحلة التعافي',
+                            desc: 'بدأت الأربطة في الالتئام، لكن لا زال هناك ضعف. التركيز على تحسين التوازن.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-weight-scale', title: 'تحمل الوزن', desc: 'ابدأ بتحمل وزن تدريجي على الكاحل' },
+                                { icon: 'fa-solid fa-person-walking', title: 'المشي', desc: 'المشي على سطح مستو ببطء' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمارين التوازن',
+                                nameEn: 'Balance Exercises',
+                                video: 'ankle_sprain3.mp4',
+                                duration: '10 دقائق',
+                                durationEn: '10 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'الوقوف على قدم واحدة مع الإمساك بحائط للدعم.',
+                                descriptionEn: 'Stand on one foot while holding a wall for support.',
+                                tips: 'ابدأ بـ 10 ثوانٍ وزد المدة تدريجياً',
+                                tipsEn: 'Start with 10 seconds and gradually increase',
+                                tags: ['توازن', 'تقوية']
+                            }
+                        ]
+                    },
+                     high: {
+                        diagnosis: {
+                            title: 'التواء كاحل في مرحلة التعافي',
+                            desc: 'بدأت الأربطة في الالتئام، لكن لا زال هناك ضعف. التركيز على تحسين التوازن.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-weight-scale', title: 'تحمل الوزن', desc: 'ابدأ بتحمل وزن تدريجي على الكاحل' },
+                                { icon: 'fa-solid fa-person-walking', title: 'المشي', desc: 'المشي على سطح مستو ببطء' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمارين التوازن',
+                                nameEn: 'Balance Exercises',
+                                video: 'ankle_sprain3.mp4',
+                                duration: '10 دقائق',
+                                durationEn: '10 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'الوقوف على قدم واحدة مع الإمساك بحائط للدعم.',
+                                descriptionEn: 'Stand on one foot while holding a wall for support.',
+                                tips: 'ابدأ بـ 10 ثوانٍ وزد المدة تدريجياً',
+                                tipsEn: 'Start with 10 seconds and gradually increase',
+                                tags: ['توازن', 'تقوية']
+                            }
+                        ]
+                    }
+                },
+                chronic: { // أكثر من شهر
+                    medium: {
+                        diagnosis: {
+                            title: 'التواء كاحل مزمن (ضعف مزمن)',
+                            desc: 'ضعف مزمن في الأربطة قد يؤدي لالتواءات متكررة. يحتاج تقوية مستمرة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-shoe-prints', title: 'أحذية داعمة', desc: 'استخدم أحذية ذات دعم عالي للكاحل' },
+                                { icon: 'fa-solid fa-dumbbell', title: 'تقوية مستمرة', desc: 'المواظبة على تمارين التقوية ضرورية' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تقوية الكاحل بالمقاومة',
+                                nameEn: 'Ankle Resistance Strengthening',
+                                video: 'ankle_sprain2.mp4',
+                                duration: '12 دقيقة',
+                                durationEn: '12 minutes',
+                                difficulty: 'متقدم',
+                                difficultyEn: 'Advanced',
+                                description: 'استخدم شريط مقاومة لتمارين الثني والمد.',
+                                descriptionEn: 'Use resistance band for flexion and extension exercises.',
+                                tips: '3 مجموعات × 15 تكرار',
+                                tipsEn: '3 sets × 15 reps',
+                                tags: ['تقوية', 'مقاومة']
+                            }
+                        ]
+                    }
+                }
+            },
+
+            // 2. آلام الركبة
+            knee_pain: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'آلام ركبة بسيطة (إجهاد)',
+                            desc: 'إجهاد في الأربطة أو العضلات حول الركبة. يتحسن خلال أيام.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ضع كمادات باردة لتخفيف الألم' },
+                                { icon: 'fa-solid fa-ban', title: 'تجنب الضغط', desc: 'تجنب صعود الدرج مؤقتاً' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد أوتار الركبة',
+                                nameEn: 'Hamstring Stretch',
+                                video: 'knee_pain.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'اجلس على الأرض، مد رجلك وانحنِ للأمام برفق.',
+                                descriptionEn: 'Sit on the floor, extend your leg and gently lean forward.',
+                                tips: 'اثبت 20 ثانية، كرر 3 مرات',
+                                tipsEn: 'Hold for 20 seconds, repeat 3 times',
+                                tags: ['تمدد', 'مرونة']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'التهاب في مفصل الركبة',
+                            desc: 'احتمال التهاب في الأوتار أو الغضروف الهلالي. يحتاج راحة وعلاج.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات ثلج', desc: 'ثلج على الركبة 4 مرات يومياً' },
+                                { icon: 'fa-solid fa-arrow-up-wide-short', title: 'الرفع', desc: 'ارفع الركبة عند الجلوس' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'رفع الرجل باستقامة',
+                                nameEn: 'Straight Leg Raise',
+                                video: 'knee_pain2.mp4',
+                                duration: '10 دقائق',
+                                durationEn: '10 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'استلقِ على ظهرك، اثنِ الرجل السليمة وارفع المصابة باستقامة.',
+                                descriptionEn: 'Lie on your back, bend the healthy leg and raise the injured one straight.',
+                                tips: '3 مجموعات × 10 تكرارات',
+                                tipsEn: '3 sets × 10 reps',
+                                tags: ['تقوية', 'أمان']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'آلام ركبة حادة (احتمال تمزق)',
+                            desc: 'ألم شديد قد يشير لتمزق في الأربطة أو الغضروف. استشارة عاجلة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'كشف عاجل', desc: 'زيارة طبيب عظام ضرورية' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة تامة', desc: 'عدم تحميل أي وزن على الركبة' },
+                                { icon: 'fa-solid fa-wheelchair', title: 'كرسي متحرك', desc: 'استخدم كرسي متحرك للتنقل' }
+                            ]
+                        },
+                        exercises: []
+                    }
+                },
+                subacute: {
+                    medium: {
+                        diagnosis: {
+                            title: 'آلام ركبة تحت الحاد',
+                            desc: 'مرحلة التعافي، التركيز على تقوية العضلات المحيطة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-person-swimming', title: 'سباحة', desc: 'السباحة مفيدة جداً لتقوية الركبة' },
+                                { icon: 'fa-solid fa-weight-scale', title: 'الوزن', desc: 'حافظ على وزن صحي لتخفيف الضغط' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمارين الفخذ الأمامي',
+                                nameEn: 'Quadriceps Exercises',
+                                video: 'knee_pain.mp4',
+                                duration: '12 دقيقة',
+                                durationEn: '12 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'تمارين إطالة وتقوية لعضلات الفخذ.',
+                                descriptionEn: 'Stretching and strengthening exercises for thigh muscles.',
+                                tips: 'حركات بطيئة ومنضبطة',
+                                tipsEn: 'Slow and controlled movements',
+                                tags: ['تقوية', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                chronic: {
+                    medium: {
+                        diagnosis: {
+                            title: 'آلام ركبة مزمنة (خشونة)',
+                            desc: 'قد تكون بداية خشونة في الركبة. تحتاج تمارين منتظمة وعلاج.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-cart-shopping', title: 'مكملات غذائية', desc: 'جلوكوزامين وكوندرويتين بعد الاستشارة' },
+                                { icon: 'fa-solid fa-person-walking', title: 'مشي منتظم', desc: 'المشي على سطح مستو يومياً' }
+                            ]
+                        },
+                        exercises: []
+                    }
+                }
+            },
+
+            // 3. إصابة الكتف
+            shoulder_injury: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'إصابة كتف بسيطة (التواء خفيف)',
+                            desc: 'شد بسيط في أربطة الكتف. يتحسن خلال أيام.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ضع كمادات باردة 3 مرات يومياً' },
+                                { icon: 'fa-solid fa-ban', title: 'تجنب الحركة', desc: 'تجنب رفع الذراع فوق الكتف' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'البندول',
+                                nameEn: 'Pendulum Exercise',
+                                video: 'shoulder_injury.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'انحنِ للأمام واترك الذراع تتدلى بحرية، حركها في دوائر.',
+                                descriptionEn: 'Lean forward and let the arm hang freely, move it in circles.',
+                                tips: 'حركات بطيئة ولطيفة',
+                                tipsEn: 'Slow and gentle movements',
+                                tags: ['مرونة', 'تسخين']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'التهاب أوتار الكتف',
+                            desc: 'التهاب في أوتار الكتف مع ألم عند الحركة.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات ثلج', desc: 'ثلج على الكتف 4 مرات يومياً' },
+                                { icon: 'fa-solid fa-pill', title: 'مضادات التهاب', desc: 'مضادات التهاب بعد الاستشارة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد خلف الظهر',
+                                nameEn: 'Behind the Back Stretch',
+                                video: 'shoulder_injury2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'استخدم الذراع السليمة لسحب الذراع المصابة عبر الصدر.',
+                                descriptionEn: 'Use the healthy arm to pull the injured arm across the chest.',
+                                tips: 'اثبت 15 ثانية',
+                                tipsEn: 'Hold for 15 seconds',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق في أربطة الكتف',
+                            desc: 'ألم شديد قد يشير لتمزق. استشارة عاجلة مطلوبة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'كشف طبي عاجل ضروري' },
+                                { icon: 'fa-solid fa-hand', title: 'حمالة', desc: 'استخدم حمالة للذراع مؤقتاً' }
+                            ]
+                        },
+                        exercises: []
+                    }
+                },
+                subacute: {
+                    low: {
+                        diagnosis: {
+                            title: 'إصابة كتف بسيطة (التواء خفيف)',
+                            desc: 'شد بسيط في أربطة الكتف. يتحسن خلال أيام.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ضع كمادات باردة 3 مرات يومياً' },
+                                { icon: 'fa-solid fa-ban', title: 'تجنب الحركة', desc: 'تجنب رفع الذراع فوق الكتف' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'البندول',
+                                nameEn: 'Pendulum Exercise',
+                                video: 'shoulder_injury.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'انحنِ للأمام واترك الذراع تتدلى بحرية، حركها في دوائر.',
+                                descriptionEn: 'Lean forward and let the arm hang freely, move it in circles.',
+                                tips: 'حركات بطيئة ولطيفة',
+                                tipsEn: 'Slow and gentle movements',
+                                tags: ['مرونة', 'تسخين']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'التهاب أوتار الكتف',
+                            desc: 'التهاب في أوتار الكتف مع ألم عند الحركة.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات ثلج', desc: 'ثلج على الكتف 4 مرات يومياً' },
+                                { icon: 'fa-solid fa-pill', title: 'مضادات التهاب', desc: 'مضادات التهاب بعد الاستشارة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد خلف الظهر',
+                                nameEn: 'Behind the Back Stretch',
+                                video: 'shoulder_injury2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'استخدم الذراع السليمة لسحب الذراع المصابة عبر الصدر.',
+                                descriptionEn: 'Use the healthy arm to pull the injured arm across the chest.',
+                                tips: 'اثبت 15 ثانية',
+                                tipsEn: 'Hold for 15 seconds',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق في أربطة الكتف',
+                            desc: 'ألم شديد قد يشير لتمزق. استشارة عاجلة مطلوبة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'كشف طبي عاجل ضروري' },
+                                { icon: 'fa-solid fa-hand', title: 'حمالة', desc: 'استخدم حمالة للذراع مؤقتاً' }
+                            ]
+                        },
+                        exercises: []
+                    }
+                }
+            },
+
+                
+
+            
+            
+
+            // 4. آلام الظهر
+            back_pain: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'شد عضلي بسيط في الظهر',
+                            desc: 'شد في العضلات نتيجة حركة خاطئة أو إجهاد.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-bed', title: 'الراحة', desc: 'نم على سطح صلب مع وسادة تحت الركبتين' },
+                                { icon: 'fa-solid fa-dumbbell', title: 'كمادات دافئة', desc: 'كمادات دافئة بعد 48 ساعة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد القطة والجمل',
+                                nameEn: 'Cat-Camel Stretch',
+                                video: 'back_pain.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'على الأيدي والركبتين، تقويس وتقويم الظهر ببطء.',
+                                descriptionEn: 'On hands and knees, slowly arch and round the back.',
+                                tips: 'حركات بطيئة مع التنفس',
+                                tipsEn: 'Slow movements with breathing',
+                                tags: ['مرونة', 'استرخاء']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'انزلاق غضروفي بسيط',
+                            desc: 'قد يكون هناك ضغط على العصب مع ألم ممتد للساق.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-ban', title: 'تجنب الانحناء', desc: 'لا تنحنِ لالتقاط الأشياء' },
+                                { icon: 'fa-solid fa-couch', title: 'وضعية نوم', desc: 'نم على الجانب مع وسادة بين الركبتين' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد الركبة للصدر',
+                                nameEn: 'Knee to Chest Stretch',
+                                video: 'back_pain.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'استلقِ على ظهرك، اسحب ركبة واحدة للصدر.',
+                                descriptionEn: 'Lie on your back, pull one knee toward your chest.',
+                                tips: 'اثبت 20 ثانية، بدل الرجلين',
+                                tipsEn: 'Hold for 20 seconds, switch legs',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                 subacute: {
+                    low: {
+                        diagnosis: {
+                            title: 'شد عضلي بسيط في الظهر',
+                            desc: 'شد في العضلات نتيجة حركة خاطئة أو إجهاد.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-bed', title: 'الراحة', desc: 'نم على سطح صلب مع وسادة تحت الركبتين' },
+                                { icon: 'fa-solid fa-dumbbell', title: 'كمادات دافئة', desc: 'كمادات دافئة بعد 48 ساعة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد القطة والجمل',
+                                nameEn: 'Cat-Camel Stretch',
+                                video: 'back_pain.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'على الأيدي والركبتين، تقويس وتقويم الظهر ببطء.',
+                                descriptionEn: 'On hands and knees, slowly arch and round the back.',
+                                tips: 'حركات بطيئة مع التنفس',
+                                tipsEn: 'Slow movements with breathing',
+                                tags: ['مرونة', 'استرخاء']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'انزلاق غضروفي بسيط',
+                            desc: 'قد يكون هناك ضغط على العصب مع ألم ممتد للساق.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-ban', title: 'تجنب الانحناء', desc: 'لا تنحنِ لالتقاط الأشياء' },
+                                { icon: 'fa-solid fa-couch', title: 'وضعية نوم', desc: 'نم على الجانب مع وسادة بين الركبتين' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد الركبة للصدر',
+                                nameEn: 'Knee to Chest Stretch',
+                                video: 'back_pain2.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'استلقِ على ظهرك، اسحب ركبة واحدة للصدر.',
+                                descriptionEn: 'Lie on your back, pull one knee toward your chest.',
+                                tips: 'اثبت 20 ثانية، بدل الرجلين',
+                                tipsEn: 'Hold for 20 seconds, switch legs',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                chronic: {
+                    medium: {
+                        diagnosis: {
+                            title: 'آلام ظهر مزمنة',
+                            desc: 'ضعف في عضلات الظهر الأساسية. تحتاج تقوية مستمرة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-chair', title: 'وضعية جلوس', desc: 'اجلس باستقامة مع دعم للظهر' },
+                                { icon: 'fa-solid fa-weight-scale', title: 'الوزن', desc: 'إنقاص الوزن يخفف الضغط' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تقوية عضلات الجذع',
+                                nameEn: 'Core Strengthening',
+                                video: 'back_pain2.mp4',
+                                duration: '15 دقيقة',
+                                durationEn: '15 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'تمارين البلانك والجسر لتقوية الظهر.',
+                                descriptionEn: 'Plank and bridge exercises to strengthen the back.',
+                                tags: ['تقوية', 'أساسي']
+                            }
+                        ]
+                    }
+                }
+            },
+
+            // 5. كسر الرسغ
+            wrist_fracture: {
+                acute: {
+                    high: {
+                        diagnosis: {
+                            title: 'كسر في الرسغ (مؤكد)',
+                            desc: 'ألم شديد مع تورم وتشوه محتمل. جبيرة ضرورية.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'التوجه لأقرب طوارئ لعمل جبيرة', },
+                                { icon: 'fa-solid fa-hand', title: 'تثبيت', desc: 'لا تحرك الرسغ، استخدم جبيرة مؤقتة' },
+                                { icon: 'fa-regular fa-snowflake', title: 'ثلج', desc: 'ثلج لتخفيف التورم' }
+                            ]
+                        },
+                            exercises: [
+                            {
+                                name: 'حركة الأصابع',
+                                nameEn: 'Finger Mobility',
+                                video: 'wrist_fracture2.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'فتح وقبض الأصابع ببطء مع تثبيت الرسغ.',
+                                descriptionEn: 'Slowly open and close fingers while stabilizing the wrist.',
+                                tags: ['مرونة', 'تدريجي']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'كسر في الرسغ (مؤكد)',
+                            desc: 'ألم شديد مع تورم وتشوه محتمل. جبيرة ضرورية.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'التوجه لأقرب طوارئ لعمل جبيرة', },
+                                { icon: 'fa-solid fa-hand', title: 'تثبيت', desc: 'لا تحرك الرسغ، استخدم جبيرة مؤقتة' },
+                                { icon: 'fa-regular fa-snowflake', title: 'ثلج', desc: 'ثلج لتخفيف التورم' }
+                            ]
+                        },
+                            exercises: [
+                            {
+                                name: 'حركة الأصابع',
+                                nameEn: 'Finger Mobility',
+                                video: 'wrist_fracture.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'فتح وقبض الأصابع ببطء مع تثبيت الرسغ.',
+                                descriptionEn: 'Slowly open and close fingers while stabilizing the wrist.',
+                                tags: ['مرونة', 'تدريجي']
+                            }
+                        ]
+                    },
+                    low: {
+                        diagnosis: {
+                            title: 'كسر في الرسغ (مؤكد)',
+                            desc: 'ألم شديد مع تورم وتشوه محتمل. جبيرة ضرورية.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'طوارئ', desc: 'التوجه لأقرب طوارئ لعمل جبيرة', },
+                                { icon: 'fa-solid fa-hand', title: 'تثبيت', desc: 'لا تحرك الرسغ، استخدم جبيرة مؤقتة' },
+                                { icon: 'fa-regular fa-snowflake', title: 'ثلج', desc: 'ثلج لتخفيف التورم' }
+                            ]
+                        },
+                            exercises: [
+                            {
+                                name: 'حركة الأصابع',
+                                nameEn: 'Finger Mobility',
+                                video: 'wrist_fracture.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'فتح وقبض الأصابع ببطء مع تثبيت الرسغ.',
+                                descriptionEn: 'Slowly open and close fingers while stabilizing the wrist.',
+                                tags: ['مرونة', 'تدريجي']
+                            }
+                        ]
+                    }
+                },
+                subacute: {
+                    low: {
+                        diagnosis: {
+                            title: 'كسر الرسغ بعد الجبيرة',
+                            desc: 'مرحلة ما بعد الجبيرة، تحتاج تمارين لاستعادة الحركة.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-clock', title: 'الوقت', desc: 'الشفاء الكامل قد يستغرق 6-8 أسابيع' },
+                                { icon: 'fa-solid fa-hand', title: 'حركة تدريجية', desc: 'ابدأ بتحريك الأصابع أولاً' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'حركة الأصابع',
+                                nameEn: 'Finger Mobility',
+                                video: 'finger_mobility.mp4',
+                                duration: '8 دقائق',
+                                durationEn: '8 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'فتح وقبض الأصابع ببطء مع تثبيت الرسغ.',
+                                descriptionEn: 'Slowly open and close fingers while stabilizing the wrist.',
+                                tags: ['مرونة', 'تدريجي']
+                            }
+                        ]
+                    }
+                }
+            },
+
+            // 6. شد عضلي
+            muscle_strain: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'شد عضلي متوسط',
+                            desc: 'تمدد زائد في الألياف العضلية مع ألم.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ثلج أول 48 ساعة' },
+                                { icon: 'fa-solid fa-ban', title: 'راحة', desc: 'تجنب استخدام العضلة المصابة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد لطيف',
+                                nameEn: 'Gentle Stretch',
+                                video: 'muscle_strain.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً للعضلة المصابة.',
+                                descriptionEn: 'Very gentle stretching of the affected muscle.',
+                                tags: ['تمدد', 'لطيف']
+                            }
+                        ]
+                    },
+                    
+                    medium: {
+                        diagnosis: {
+                            title: 'شد عضلي شديد',
+                            desc: 'تمدد زائد في الألياف العضلية مع ألم.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ثلج أول 48 ساعة' },
+                                { icon: 'fa-solid fa-ban', title: 'راحة', desc: 'تجنب استخدام العضلة المصابة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد لطيف',
+                                nameEn: 'Gentle Stretch',
+                                video: 'muscle_strain2.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً للعضلة المصابة.',
+                                descriptionEn: 'Very gentle stretching of the affected muscle.',
+                                tags: ['تمدد', 'لطيف']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'شد عضلي شديد',
+                            desc: 'تمدد زائد في الألياف العضلية مع ألم.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ثلج أول 48 ساعة' },
+                                { icon: 'fa-solid fa-ban', title: 'راحة', desc: 'تجنب استخدام العضلة المصابة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد لطيف',
+                                nameEn: 'Gentle Stretch',
+                                video: 'muscle_strain2.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً للعضلة المصابة.',
+                                descriptionEn: 'Very gentle stretching of the affected muscle.',
+                                tags: ['تمدد', 'لطيف']
+                            }
+                        ]
+                    }
+                },
+                subacute: {
+                    medium: {
+                        diagnosis: {
+                            title: 'شد عضلي متوسط',
+                            desc: 'تمدد زائد في الألياف العضلية مع ألم.',
+                            recommendations: [
+                                { icon: 'fa-regular fa-snowflake', title: 'كمادات باردة', desc: 'ثلج أول 48 ساعة' },
+                                { icon: 'fa-solid fa-ban', title: 'راحة', desc: 'تجنب استخدام العضلة المصابة' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمدد لطيف',
+                                nameEn: 'Gentle Stretch',
+                                video: 'muscle_strain2.mp4',
+                                duration: '5 دقائق',
+                                durationEn: '5 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً للعضلة المصابة.',
+                                descriptionEn: 'Very gentle stretching of the affected muscle.',
+                                tags: ['تمدد', 'لطيف']
+                            }
+                        ]
+                    }
+                }
+            },
+
+            // 7. تمزق أربطة
+            ligament_tear: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                subacute: {
+                    low: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                }
+            },
+
+            // 8. التهاب أوتار
+            tendonitis: {
+                acute: {
+                    low: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                subacute: {
+                    low: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    medium: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    },
+                    high: {
+                        diagnosis: {
+                            title: 'تمزق أربطة (يحتاج تقييم)',
+                            desc: 'تمزق جزئي أو كامل في الأربطة. تقييم طبي ضروري.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-truck-medical', title: 'استشارة', desc: 'زيارة طبيب عظام لتحديد الدرجة' },
+                                { icon: 'fa-solid fa-bed', title: 'راحة', desc: 'عدم تحميل أي وزن' },
+                                { icon: 'fa-solid fa-crutch', title: 'عكازات', desc: 'استخدم عكازات للحركة' }
+                            ]
+                        },
+                           exercises: [
+                            {
+                                name: 'تمدد لطيف للوتر',
+                                nameEn: 'Gentle Tendon Stretch',
+                                video: 'ligament_tear2.mp4',
+                                duration: '7 دقائق',
+                                durationEn: '7 minutes',
+                                difficulty: 'مبتدئ',
+                                difficultyEn: 'Beginner',
+                                description: 'تمدد خفيف جداً مع التنفس العميق.',
+                                descriptionEn: 'Very gentle stretching with deep breathing.',
+                                tags: ['تمدد', 'علاجي']
+                            }
+                        ]
+                    }
+                },
+                chronic: {
+                    low: {
+                        diagnosis: {
+                            title: 'التهاب أوتار مزمن',
+                            desc: 'التهاب مزمن يحتاج تقوية وتعديل نشاط.',
+                            recommendations: [
+                                { icon: 'fa-solid fa-dumbbell', title: 'تقوية', desc: 'تمارين تقوية غريبة الأطوار' },
+                                { icon: 'fa-solid fa-clock', title: 'صبر', desc: 'الشفاء قد يستغرق شهوراً' }
+                            ]
+                        },
+                        exercises: [
+                            {
+                                name: 'تمارين غريبة الأطوار',
+                                nameEn: 'Eccentric Exercises',
+                                video: 'ligament_tear2.mp4',
+                                duration: '12 دقيقة',
+                                durationEn: '12 minutes',
+                                difficulty: 'متوسط',
+                                difficultyEn: 'Intermediate',
+                                description: 'تمارين متخصصة لتقوية الأوتار.',
+                                descriptionEn: 'Specialized exercises for tendon strengthening.',
+                                tags: ['تقوية', 'متقدم']
+                            }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // تحليل الإصابة
+        function analyzeInjury() {
+            const injuryType = document.getElementById('injuryType').value;
+            const injuryDuration = document.getElementById('injuryDuration').value;
+            const painLevel = parseInt(document.getElementById('painLevel').value);
+            const mobilityLevel = document.getElementById('mobilityLevel').value;
+            const symptoms = document.getElementById('symptoms').value;
+            const previousSurgery = document.getElementById('previousSurgery').value;
+            
+            if (!injuryType || !injuryDuration || !mobilityLevel) {
+                alert(currentLang === 'ar' ? 'الرجاء إكمال جميع البيانات المطلوبة' : 'Please complete all required fields');
+                return;
+            }
+
+            // إظهار التحميل
+            document.getElementById('loadingSpinner').style.display = 'block';
+            
+            // محاكاة تحليل ذكي
+            setTimeout(() => {
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // تحديد شدة الألم
+                let painSeverity;
+                if (painLevel <= 3) painSeverity = 'low';
+                else if (painLevel <= 7) painSeverity = 'medium';
+                else painSeverity = 'high';
+
+                // البحث عن التشخيص المناسب في قاعدة البيانات
+                let diagnosis = null;
+                let exercises = [];
+                
+                try {
+                    // محاولة الحصول على تشخيص مخصص
+                    diagnosis = rehabDB[injuryType]?.[injuryDuration]?.[painSeverity]?.diagnosis;
+                    exercises = rehabDB[injuryType]?.[injuryDuration]?.[painSeverity]?.exercises || [];
+                } catch (e) {
+                    console.log('لا يوجد تشخيص مخصص، استخدام الافتراضي');
+                }
+
+                // إذا ما لقينا تشخيص مخصص، نستخدم تشخيص ذكي حسب البيانات
+                if (!diagnosis) {
+                    diagnosis = generateSmartDiagnosis(injuryType, painLevel, injuryDuration, mobilityLevel, symptoms, previousSurgery);
+                }
+
+                // إذا ما لقينا تمارين، نستخدم تمارين ذكية
+                if (exercises.length === 0) {
+                    exercises = generateSmartExercises(injuryType, painLevel, mobilityLevel);
+                }
+
+                // تخزين آخر تشخيص وتمارين للترجمة
+                lastDiagnosis = {
+                    originalTitle: diagnosis.title,
+                    originalDesc: diagnosis.desc,
+                    recommendations: diagnosis.recommendations
+                };
+                lastExercises = exercises;
+
+                // تحديث واجهة المستخدم
+                updateUI(diagnosis, exercises);
+                
+                // إظهار الأقسام
+                document.getElementById('resultsSection').style.display = 'block';
+                document.getElementById('exercisesSection').style.display = 'block';
+                
+                // تمرير سلس
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+
+        // توليد تشخيص ذكي إذا لم يكن موجوداً في قاعدة البيانات
+        function generateSmartDiagnosis(injuryType, painLevel, duration, mobility, symptoms, surgery) {
+            const t = translations[currentLang];
+            
+            const injuryNames = {
+                ankle_sprain: currentLang === 'ar' ? 'التواء الكاحل' : 'Ankle Sprain',
+                knee_pain: currentLang === 'ar' ? 'آلام الركبة' : 'Knee Pain',
+                shoulder_injury: currentLang === 'ar' ? 'إصابة الكتف' : 'Shoulder Injury',
+                back_pain: currentLang === 'ar' ? 'آلام الظهر' : 'Back Pain',
+                wrist_fracture: currentLang === 'ar' ? 'كسر الرسغ' : 'Wrist Fracture',
+                muscle_strain: currentLang === 'ar' ? 'شد عضلي' : 'Muscle Strain',
+                ligament_tear: currentLang === 'ar' ? 'تمزق أربطة' : 'Ligament Tear',
+                tendonitis: currentLang === 'ar' ? 'التهاب أوتار' : 'Tendonitis'
+            };
+
+            const durationText = {
+                acute: t.severity.acute,
+                subacute: t.severity.subacute,
+                chronic: t.severity.chronic
+            };
+
+            let severityText = '';
+            let severityClass = '';
+            let recommendations = [];
+
+            if (painLevel >= 8) {
+                severityText = t.severity.severe;
+                severityClass = 'severity-high';
+                recommendations = [
+                    { icon: 'fa-solid fa-truck-medical', title: t.recommendations.urgent, desc: t.recommendations.urgentDesc },
+                    { icon: 'fa-solid fa-bed', title: t.recommendations.completeRest, desc: t.recommendations.completeRestDesc },
+                    { icon: 'fa-regular fa-snowflake', title: t.recommendations.icePacks, desc: t.recommendations.icePacksDesc }
+                ];
+            } else if (painLevel >= 4) {
+                severityText = t.severity.moderate;
+                severityClass = 'severity-medium';
+                recommendations = [
+                    { icon: 'fa-regular fa-snowflake', title: t.recommendations.coldCompress, desc: t.recommendations.coldCompressDesc },
+                    { icon: 'fa-solid fa-ban', title: t.recommendations.avoidStress, desc: t.recommendations.avoidStressDesc },
+                    { icon: 'fa-solid fa-person-walking', title: t.recommendations.limitedMove, desc: t.recommendations.limitedMoveDesc }
+                ];
+            } else {
+                severityText = t.severity.mild;
+                severityClass = 'severity-low';
+                recommendations = [
+                    { icon: 'fa-solid fa-person-walking', title: t.recommendations.gradualMove, desc: t.recommendations.gradualMoveDesc },
+                    { icon: 'fa-solid fa-dumbbell', title: t.recommendations.lightExercises, desc: t.recommendations.lightExercisesDesc },
+                    { icon: 'fa-solid fa-clock', title: t.recommendations.consistency, desc: t.recommendations.consistencyDesc }
+                ];
+            }
+
+            // إضافة توصيات حسب مستوى الحركة
+            if (mobility === 'unable') {
+                recommendations.push({ icon: 'fa-solid fa-wheelchair', title: t.recommendations.medicalHelp, desc: t.recommendations.medicalHelpDesc });
+            }
+
+            // إضافة توصية حسب الأعراض الإضافية
+            if (symptoms && symptoms.toLowerCase().includes(currentLang === 'ar' ? 'ورم' : 'swelling')) {
+                recommendations.push({ icon: 'fa-regular fa-snowflake', title: t.recommendations.coldImportant, desc: t.recommendations.coldImportantDesc });
+            }
+            if (symptoms && symptoms.toLowerCase().includes(currentLang === 'ar' ? 'كدمة' : 'bruise')) {
+                recommendations.push({ icon: 'fa-solid fa-hand', title: t.recommendations.compressBand, desc: t.recommendations.compressBandDesc });
+            }
+
+            // إضافة توصية حسب العمليات السابقة
+            if (surgery === 'yes') {
+                recommendations.push({ icon: 'fa-solid fa-hospital', title: t.recommendations.followUp, desc: t.recommendations.followUpDesc });
+            }
+
+            return {
+                title: `${injuryNames[injuryType] || currentLang === 'ar' ? 'الإصابة' : 'Injury'} - ${severityText} (${durationText[duration] || ''})`,
+                desc: generateDescription(injuryType, painLevel, duration, mobility),
+                severity: severityClass,
+                severityText: severityText,
+                recommendations: recommendations.slice(0, 4)
+            };
+        }
+
+        // توليد وصف ذكي للحالة
+        function generateDescription(injuryType, painLevel, duration, mobility) {
+            const t = translations[currentLang];
+            
+            const painDesc = painLevel >= 8 ? (currentLang === 'ar' ? 'شديد جداً' : 'very severe') : 
+                            (painLevel >= 4 ? (currentLang === 'ar' ? 'متوسط' : 'moderate') : 
+                            (currentLang === 'ar' ? 'خفيف' : 'mild'));
+            
+            const mobilityDesc = {
+                full: currentLang === 'ar' ? 'مع حركة كاملة' : 'with full movement',
+                partial: currentLang === 'ar' ? 'مع بعض الصعوبة في الحركة' : 'with some difficulty in movement',
+                limited: currentLang === 'ar' ? 'مع صعوبة شديدة في الحركة' : 'with severe difficulty in movement',
+                unable: currentLang === 'ar' ? 'مع عدم القدرة على الحركة' : 'with inability to move'
+            };
+
+            const durationDesc = {
+                acute: currentLang === 'ar' ? 'حديثة (أقل من أسبوع)' : 'recent (less than a week)',
+                subacute: currentLang === 'ar' ? 'منذ أسبوع إلى شهر' : '1 week to 1 month',
+                chronic: currentLang === 'ar' ? 'مزمنة (أكثر من شهر)' : 'chronic (more than a month)'
+            };
+
+            const recoveryTime = painLevel >= 8 ? 
+                (currentLang === 'ar' ? 'أسبوع إلى أسبوعين' : 'a week to two weeks') : 
+                (currentLang === 'ar' ? 'أيام' : 'days');
+
+            if (currentLang === 'ar') {
+                return `بناءً على تحليل حالتك، نجد إصابة ${durationDesc[duration] || ''} بدرجة ألم ${painDesc} ${mobilityDesc[mobility] || ''}. 
+                        التركيز على الراحة المناسبة والتمارين المخصصة سيساعد في تحسين الحالة خلال ${recoveryTime}.`;
+            } else {
+                return `Based on your analysis, we find a ${durationDesc[duration] || ''} injury with ${painDesc} pain ${mobilityDesc[mobility] || ''}. 
+                        Focusing on proper rest and specific exercises will help improve the condition within ${recoveryTime}.`;
+            }
+        }
+
+        // توليد تمارين ذكية
+        function generateSmartExercises(injuryType, painLevel, mobility) {
+            const t = translations[currentLang];
+            
+            const baseExercises = [
+                {
+                    name: currentLang === 'ar' ? 'تمارين التنفس والاسترخاء' : 'Breathing and Relaxation Exercises',
+                    video: 'relaxation.mp4',
+                    duration: currentLang === 'ar' ? '5 دقائق' : '5 minutes',
+                    difficulty: currentLang === 'ar' ? 'مبتدئ' : 'Beginner',
+                    description: currentLang === 'ar' ? 
+                        'تنفس عميق مع الاسترخاء لتخفيف التوتر حول المنطقة المصابة.' : 
+                        'Deep breathing with relaxation to reduce tension around the injured area.',
+                    tips: currentLang === 'ar' ? 
+                        'كرر 5 مرات مع التركيز على الاسترخاء' : 
+                        'Repeat 5 times focusing on relaxation',
+                    tags: currentLang === 'ar' ? ['استرخاء', 'تنفس'] : ['Relaxation', 'Breathing']
+                },
+                {
+                    name: currentLang === 'ar' ? 'تمارين نطاق الحركة السلبي' : 'Passive Range of Motion Exercises',
+                    video: 'passive_rom.mp4',
+                    duration: currentLang === 'ar' ? '7 دقائق' : '7 minutes',
+                    difficulty: currentLang === 'ar' ? 'مبتدئ' : 'Beginner',
+                    description: currentLang === 'ar' ? 
+                        'حركات خفيفة جداً ضمن حدود الألم، باستخدام الذراع أو الساق السليمة للمساعدة.' : 
+                        'Very gentle movements within pain limits, using the healthy arm or leg for assistance.',
+                    tips: currentLang === 'ar' ? 
+                        'توقف فوراً إذا زاد الألم' : 
+                        'Stop immediately if pain increases',
+                    tags: currentLang === 'ar' ? ['مرونة', 'لطيف'] : ['Flexibility', 'Gentle']
+                }
+            ];
+
+            if (painLevel <= 3 && mobility !== 'unable') {
+                return [
+                    {
+                        name: currentLang === 'ar' ? 'تمارين تقوية تدريجية' : 'Progressive Strengthening Exercises',
+                        video: 'strengthening.mp4',
+                        duration: currentLang === 'ar' ? '10 دقائق' : '10 minutes',
+                        difficulty: currentLang === 'ar' ? 'متوسط' : 'Intermediate',
+                        description: currentLang === 'ar' ? 
+                            'تمارين خفيفة باستخدام مقاومة بسيطة لتحسين القوة حول المنطقة المصابة.' : 
+                            'Light exercises using simple resistance to improve strength around the injured area.',
+                        tips: currentLang === 'ar' ? 
+                            '3 مجموعات × 10 تكرارات، راحة دقيقة بين المجموعات' : 
+                            '3 sets × 10 reps, 1 minute rest between sets',
+                        tags: currentLang === 'ar' ? ['تقوية', 'تدريجي'] : ['Strengthening', 'Progressive']
+                    },
+                    ...baseExercises
+                ];
+            }
+
+            return baseExercises;
+        }
+
+        // تحديث واجهة المستخدم
+        function updateUI(diagnosis, exercises) {
+            const t = translations[currentLang];
+            
+            // تحديث التشخيص
+            document.getElementById('diagnosisTitle').textContent = diagnosis.title;
+            document.getElementById('diagnosisDesc').textContent = diagnosis.desc;
+            
+            const badge = document.getElementById('severityBadge');
+            badge.className = `severity-badge ${diagnosis.severity}`;
+            badge.textContent = diagnosis.severityText;
+
+            // عرض التوصيات
+            const recContainer = document.getElementById('recommendations');
+            recContainer.innerHTML = diagnosis.recommendations.map(rec => `
+                <div class="rec-item">
+                    <i class="${rec.icon}"></i>
+                    <h4>${rec.title}</h4>
+                    <p>${rec.desc}</p>
+                </div>
+            `).join('');
+
+            // عرض التمارين
+            const grid = document.getElementById('exercisesGrid');
+            if (exercises.length > 0) {
+                grid.innerHTML = exercises.map((ex, index) => `
+                  <div class="exercise-card">
+    <div class="video-container">
+        <div class="video-placeholder" onclick="playVideo(${index}, '${ex.video}')" id="video-placeholder-${index}">
+            <i class="fa-solid fa-play-circle"></i>
+            <span>${currentLang === 'ar' ? 'اضغط لتشغيل الفيديو' : 'Click to play video'}</span>
+        </div>
+        <video id="video-${index}" 
+               style="display:none; width:100%; max-height:100%; object-fit:contain; background:#000; " 
+               controls
+               muted>
+            <source src="/static/video/${ex.video}" type="video/mp4">
+            ${currentLang === 'ar' ? 'متصفحك لا يدعم تشغيل الفيديو' : 'Your browser does not support video playback'}
+        </video>
+    </div>
+                        <div class="exercise-info">
+                            <h3>${currentLang === 'ar' ? ex.name : (ex.nameEn || ex.name)}</h3>
+                            <div class="exercise-meta">
+                                <span><i class="fa-regular fa-clock"></i> ${currentLang === 'ar' ? ex.duration : (ex.durationEn || ex.duration)}</span>
+                                <span><i class="fa-solid fa-signal"></i> ${currentLang === 'ar' ? ex.difficulty : (ex.difficultyEn || ex.difficulty)}</span>
+                            </div>
+                            <p class="exercise-desc">${currentLang === 'ar' ? ex.description : (ex.descriptionEn || ex.description)}</p>
+                            ${ex.tips ? `<p style="color:var(--accent); font-size:0.9rem; margin:0.5rem 0;"><i class="fa-solid fa-lightbulb"></i> ${currentLang === 'ar' ? ex.tips : (ex.tipsEn || ex.tips)}</p>` : ''}
+                            <div class="exercise-tags">
+                                ${ex.tags.map(tag => {
+                                    const tagMap = {
+                                        'مرونة': 'Flexibility',
+                                        'تدريجي': 'Progressive',
+                                        'تحكم': 'Control',
+                                        'تمدد': 'Stretch',
+                                        'علاجي': 'Therapeutic',
+                                        'توازن': 'Balance',
+                                        'تقوية': 'Strengthening',
+                                        'مقاومة': 'Resistance',
+                                        'أمان': 'Safety',
+                                        'تسخين': 'Warm-up',
+                                        'استرخاء': 'Relaxation',
+                                        'أساسي': 'Core',
+                                        'لطيف': 'Gentle',
+                                        'متقدم': 'Advanced',
+                                        'مائي': 'Aquatic'
+                                    };
+                                    const displayTag = currentLang === 'ar' ? tag : (tagMap[tag] || tag);
+                                    return `<span class="tag">${displayTag}</span>`;
+                                }).join('')}
+                            </div>
+                            <button class="start-exercise" onclick="startExercise('${ex.name}')">
+                                <i class="fa-solid fa-play"></i> ${currentLang === 'ar' ? 'بدء التمرين' : 'Start Exercise'}
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:3rem;">
+                        <i class="fa-solid fa-face-frown" style="font-size:3rem; color:var(--accent); margin-bottom:1rem;"></i>
+                        <h3 style="color:var(--text-primary);">${t.noExercises}</h3>
+                        <p style="color:var(--text-secondary);">${t.noExercisesDesc}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // تشغيل الفيديو المحلي
+        function playVideo(index, videoUrl) {
+            const placeholder = document.getElementById(`video-placeholder-${index}`);
+            const video = document.getElementById(`video-${index}`);
+            
+            if (placeholder && video) {
+                placeholder.style.display = 'none';
+                video.style.display = 'block';
+                video.play().catch(e => {
+                    console.log('Autoplay failed:', e);
+                });
+            }
+        }
+
+        // بدء التمرين
+        function startExercise(exerciseName) {
+            const t = translations[currentLang];
+            const confirmMsg = t.startExerciseConfirm + exerciseName + t.startExerciseConfirmMsg;
+            
+            if (confirm(confirmMsg)) {
+                alert(t.preparing);
+                // window.location.href = `/exercise/${encodeURIComponent(exerciseName)}`;
+            }
+        }
+    </script>
+    
+</body>
+</html>
